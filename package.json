@@ -1,0 +1,55 @@
+{
+  "name": "keen",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify": "node scoring-engine/verify.js",
+    "test:adjustments": "node scoring-engine/adjustments.test.js",
+    "test:categories": "node scoring-engine/categories.test.js",
+    "test:scoreRatio": "node scoring-engine/scoreRatio.test.js",
+    "test:bands": "node scoring-engine/bands.test.js",
+    "test": "node scoring-engine/categories.test.js && node scoring-engine/industryCodes.test.js && node scoring-engine/scoreRatio.test.js && node scoring-engine/bands.test.js && node scoring-engine/dataBands.test.js && node scoring-engine/inputStates.test.js && node scoring-engine/leverage.test.js && node scoring-engine/monotonicityRandom.test.js && node scoring-engine/round2.test.js && node scoring-engine/distressCap.test.js && node scoring-engine/earnedCeilings.test.js && node scoring-engine/adjustments.test.js && node scoring-engine/ebitdaOverride.test.js && node scoring-engine/corrections.test.js && node scoring-engine/additionalData.test.js && node scoring-engine/additionalDebt.test.js && node src/lib/fileContract.test.js && node src/lib/governance.test.js && node server/fileService.test.js && node server/evidence.test.js && node server/secShared.test.js && node server/accessRequests.test.js && node server/demo.test.js && node server/publicScore.test.js && node server/demoReset.test.js && node server/keenApi.test.js && node server/mcp.test.js && node server/keenAgentApi.test.js && node src/lib/scoreView.test.js && node statements/statements.test.js && node statements/faceRoles.test.js && node statements/verify/verify.test.js && node statements/gold.test.js && node statements/upload-equivalence.test.js && node statements/reading-guide.test.js && node server/documentRead/reader.test.js && node statements/omission.test.js && node statements/upload-rules.test.js && node statements/upload-adapter.test.js && node statements/privateCompany.test.js && node server/xlsxRead.test.js && node scripts/upload-template.test.mjs && node statements/goingConcern.test.js && node statements/signals.test.js && node statements/defaultWording.test.js && node src/lib/flags.test.js && node src/lib/flagFrequency.test.js && node src/lib/workingCapital.test.js && node statements/creditLines.test.js && node src/lib/router.test.js && node src/lib/appVersion.test.js && node src/lib/files.test.js && node src/lib/statementLines.test.js && node src/content/scoreLabels.test.js && node src/lib/requests.test.js && node src/lib/fileProject.test.js && node src/styles/tokens.test.js && node src/lib/companyName.test.js && node src/lib/aiSummary/aiSummary.test.js && node src/content/brand.test.js && node scripts/public-view.test.mjs && node scripts/rendered-numbers.test.mjs && node scripts/bundle.test.js",
+    "test:override": "node scoring-engine/ebitdaOverride.test.js",
+    "test:contract": "node src/lib/fileContract.test.js",
+    "test:view": "node src/lib/scoreView.test.js",
+    "test:leverage": "node scoring-engine/leverage.test.js",
+    "test:corrections": "node scoring-engine/corrections.test.js",
+    "test:states": "node scoring-engine/inputStates.test.js",
+    "test:statements": "node statements/statements.test.js",
+    "test:verify": "node statements/verify/verify.test.js",
+    "verify:sec": "node scripts/verify-sec-data.mjs",
+    "template:build": "node scripts/upload-template-build.mjs",
+    "test:gold": "node statements/gold.test.js && node statements/upload-equivalence.test.js && node statements/upload-adapter.test.js && node statements/goingConcern.test.js",
+    "gold:prepare": "node scripts/gold-prepare.mjs",
+    "test:ui": "node src/lib/flags.test.js && node src/lib/router.test.js && node src/lib/files.test.js && node src/lib/statementLines.test.js && node src/content/about.test.js && node src/content/scoreLabels.test.js && node src/lib/requests.test.js && node src/lib/fileProject.test.js",
+    "db:dry-run": "node scripts/db.mjs dry-run",
+    "db:push": "node scripts/db.mjs push",
+    "db:export": "node scripts/db-export.mjs",
+    "prod:check": "node scripts/prod-check.mjs",
+    "ai:samples": "node scripts/ai-summary-samples.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "@fontsource/public-sans": "^5.3.0",
+    "@supabase/supabase-js": "^2.117.3",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.4.299",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@vitejs/plugin-react": "^6.1.1",
+    "exceljs": "4.4.0",
+    "vite": "^8.3.1"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/larsewallin/keen"
+  },
+  "description": "Keen: a transparent, deterministic credit score for short-term trade credit, from annual financial statements"
+}

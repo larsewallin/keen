@@ -1,0 +1,87 @@
+/* About: reference documentation. Phone first; wide tables scroll inside their own container. */
+/* Documentation restructure (owner, 2026-10-28): the contents stay in view beside the text on a wide screen; on a phone
+   they fold under one button. */
+.docs-layout { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.docs-body { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.about-toc { display: flex; flex-direction: column; gap: 4px; }
+.about-toc-h { font-size: 15px; margin: 0; }
+.about-toc-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: var(--target); padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.about-toc-chev { font-size: 20px; line-height: 1; color: var(--muted); }
+.about-toc-label { display: none; }
+.about-toc ol { list-style: none; margin: 0; padding: 0; display: none; }
+.about-toc ol.about-toc-open { display: block; }
+.about-toc a { display: block; padding: 11px 0; color: var(--ink); text-underline-offset: 3px; }
+.about-toc a[aria-current] { color: var(--accent); font-weight: 600; }
+@media (min-width: 1100px) {
+  .docs-layout { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); align-items: start; }
+  .about-toc { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .about-toc-toggle { display: none; }
+  .about-toc-label { display: block; padding: 4px 0; }
+  .about-toc ol, .about-toc ol.about-toc-open { display: block; }
+  .about-toc a { padding: 5px 0; font-size: 14px; }
+}
+.about-soon { font-size: 11px; vertical-align: middle; }
+/* long tables and the industries: folded until opened */
+.about-fold > summary, .about-industry > summary { cursor: pointer; min-height: var(--target); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--accent); font-weight: 600; }
+.about-fold > summary:focus-visible, .about-industry > summary:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--radius-sm); }
+.about-fold[open] > summary { margin-bottom: 8px; }
+.about-industry { border-top: 1px solid var(--hair); }
+.about-industry:last-of-type { border-bottom: 1px solid var(--hair); }
+.about-industry > summary { color: var(--ink); }
+.about-industry-name { font-size: 16px; }
+.about-industry[open] { padding-bottom: 12px; }
+.about-subsector { display: flex; flex-direction: column; gap: 6px; padding: 12px 0 4px; scroll-margin-top: 80px; }
+.about-subsector h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.about-ind-table { min-width: 600px; }
+.about-ind-table th, .about-ind-table td { padding: 7px 8px; }
+.about-ind-table tbody th[scope="row"] { min-width: 8.5rem; }
+.about-ind-sub { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+/* Keen's assessment on a benchmark row (owner, 2026-10-28): under the revenue band, wrapping, so the table keeps its width */
+.about-assessed { white-space: normal; max-width: 9.5rem; color: var(--ink); font-style: italic; }
+.about-toc-soon { color: var(--muted); font-size: 12px; }
+.about-ind-cat th { background: var(--bg); font-weight: 600; padding-top: 8px; padding-bottom: 8px; }
+
+.about-section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+@media (max-width: 899px) { .about-section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 80px); } }
+.about-section p { margin: 0; max-width: 80ch; line-height: 1.55; }
+.about-section h3 { margin-top: 12px; }
+.about-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; line-height: 1.55; }
+.about-pts { font-family: var(--sans); font-size: 13px; font-weight: 400; }
+
+.about-dl { margin: 0; display: grid; gap: 6px; max-width: 90ch; }
+.about-dl > div { display: grid; grid-template-columns: 10rem 1fr; gap: 12px; }
+.about-dl dt { color: var(--muted); font-size: 13px; }
+.about-dl dt::first-letter { text-transform: uppercase; }
+.about-dl dd { margin: 0; line-height: 1.5; }
+
+.about-entry { display: flex; flex-direction: column; gap: 6px; padding: 12px 0 4px; border-top: 1px solid var(--hair); }
+.about-entry h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.about-table th[scope="row"] { font-weight: 600; }
+.about-table td, .about-table th { vertical-align: top; }
+.about-table td.num { white-space: nowrap; }   /* a figure with its interval stays on one line (owner, 2026-10-28) */
+.about-table thead th, .about-table thead th.num { white-space: normal; min-width: 6rem; }
+.about-ind-table thead th, .about-ind-table thead th.num { min-width: 0; }
+
+
+@media (max-width: 599px) {
+  .about-dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+.about-section h2:focus { outline: none; }
+.about-section h2:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* Definitions as tooltips (owner, 2026-10-28): the first use of a term in a section, dotted with an (i); its definition
+   in a popover. Quiet, so the text still reads as text. */
+.term { position: relative; display: inline; }
+.term-btn { display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: help;
+  text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.term-btn:hover, .term-btn[aria-expanded="true"] { color: var(--accent); }
+.term-btn:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px; }
+.term-i { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; margin-left: 2px; border: 1px solid currentColor; border-radius: 50%;
+  font-size: 9px; font-weight: 700; font-style: normal; line-height: 1; vertical-align: super; color: var(--muted); }
+.term-pop { display: none; position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: max-content; max-width: min(320px, calc(100vw - 32px));
+  padding: 10px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(11, 27, 51, 0.16);
+  font-size: 13px; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal; }
+.term-pop-open { display: block; }
+.about-defs > div { grid-template-columns: 14rem 1fr; scroll-margin-top: 80px; }
+.about-defs > div:focus { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+.about-defs dt { color: inherit; font-weight: 600; font-size: inherit; }
+@media (max-width: 599px) { .about-defs > div { grid-template-columns: 1fr; gap: 2px; } }

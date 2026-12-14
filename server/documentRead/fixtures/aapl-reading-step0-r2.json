@@ -1,0 +1,890 @@
+{
+ "source": "any-format step 0, run 2 (text PDF), claude-opus-5-5, 2026-10-21; the answer as recorded (notesWanted added by the test)",
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 22231,
+  "output_tokens": 6542
+ },
+ "output": {
+  "companyName": "Apple Inc.",
+  "fiscalYearEnd": "2025-09-27",
+  "priorYearEnd": "2024-09-28",
+  "framework": "US GAAP",
+  "currency": "USD",
+  "goingConcernDoubt": "no",
+  "lines": [
+   {
+    "key": "income.revenue",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Total net sales",
+      "printed": "416,161",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.costOfRevenue",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Total cost of sales",
+      "printed": "220,960",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.grossProfit",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Gross margin",
+      "printed": "195,201",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.operatingIncome",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Operating income",
+      "printed": "133,050",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.netIncome",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Net income",
+      "printed": "112,010",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.interestExpense",
+    "column": "current",
+    "status": "notProvided",
+    "parts": []
+   },
+   {
+    "key": "income.incomeTaxExpense",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Provision for income taxes",
+      "printed": "20,719",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.incomeBeforeTax",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Income before provision for income taxes",
+      "printed": "132,729",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.cashAndCashEquivalents",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Cash and cash equivalents",
+      "printed": "35,934",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.shortTermInvestments",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Marketable securities",
+      "printed": "18,763",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.cashAndShortTermInvestments",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.netReceivables",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Accounts receivable, net",
+      "printed": "39,777",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     },
+     {
+      "page": 42,
+      "label": "Vendor non-trade receivables",
+      "printed": "33,180",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.inventory",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Inventories",
+      "printed": "5,718",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalCurrentAssets",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total current assets",
+      "printed": "147,957",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalAssets",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total assets",
+      "printed": "359,241",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalCurrentLiabilities",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total current liabilities",
+      "printed": "165,631",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.accountPayables",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Accounts payable",
+      "printed": "69,860",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.shortTermDebt",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.shortTermBorrowings",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Commercial paper",
+      "printed": "7,979",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.currentPortionOfLongTermDebt",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Term debt (current)",
+      "printed": "12,350",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.currentFinanceLeaseLiabilities",
+    "column": "current",
+    "status": "notProvided",
+    "parts": []
+   },
+   {
+    "key": "balance.longTermDebt",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Term debt (non-current)",
+      "printed": "78,328",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalDebt",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.totalLiabilities",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total liabilities",
+      "printed": "285,508",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalStockholdersEquity",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total shareholders’ equity",
+      "printed": "73,733",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalEquity",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total shareholders’ equity",
+      "printed": "73,733",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.retainedEarnings",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Accumulated deficit",
+      "printed": "(14,264)",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.operatingLeaseLiabilities",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 58,
+      "label": "Total lease liabilities (Operating Leases)",
+      "printed": "12,490",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.operatingLeaseLiabilitiesCurrent",
+    "column": "current",
+    "status": "notProvided",
+    "parts": []
+   },
+   {
+    "key": "balance.noncontrollingInterest",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.temporaryEquity",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.totalLiabilitiesAndEquity",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total liabilities and shareholders’ equity",
+      "printed": "359,241",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.equityMethodIncome",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "income.discontinuedOperations",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "income.netIncomeToNoncontrolling",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "cashFlow.operatingCashFlow",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 45,
+      "label": "Cash generated by operating activities",
+      "printed": "111,482",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "cashFlow.capitalExpenditure",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 45,
+      "label": "Payments for acquisition of property, plant and equipment",
+      "printed": "(12,715)",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "cashFlow.freeCashFlow",
+    "column": "current",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "cashFlow.depreciationAndAmortization",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 45,
+      "label": "Depreciation and amortization",
+      "printed": "11,698",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "cashFlow.netDividendsPaid",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 45,
+      "label": "Payments for dividends and dividend equivalents",
+      "printed": "(15,421)",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "fixedAssets.propertyPlantEquipmentNet",
+    "column": "current",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Property, plant and equipment, net",
+      "printed": "49,834",
+      "units": "millions",
+      "periodEnd": "2025-09-27",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.revenue",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Total net sales",
+      "printed": "391,035",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "income.operatingIncome",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 40,
+      "label": "Operating income",
+      "printed": "123,216",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "cashFlow.operatingCashFlow",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 45,
+      "label": "Cash generated by operating activities",
+      "printed": "118,254",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.cashAndCashEquivalents",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Cash and cash equivalents",
+      "printed": "29,943",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.shortTermInvestments",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Marketable securities",
+      "printed": "35,228",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.cashAndShortTermInvestments",
+    "column": "prior",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.netReceivables",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Accounts receivable, net",
+      "printed": "33,410",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     },
+     {
+      "page": 42,
+      "label": "Vendor non-trade receivables",
+      "printed": "32,833",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.inventory",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Inventories",
+      "printed": "7,286",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalCurrentAssets",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total current assets",
+      "printed": "152,987",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalAssets",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total assets",
+      "printed": "364,980",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalCurrentLiabilities",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total current liabilities",
+      "printed": "176,392",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.accountPayables",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Accounts payable",
+      "printed": "68,960",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.shortTermDebt",
+    "column": "prior",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.shortTermBorrowings",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Commercial paper",
+      "printed": "9,967",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.currentPortionOfLongTermDebt",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Term debt (current)",
+      "printed": "10,912",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.currentFinanceLeaseLiabilities",
+    "column": "prior",
+    "status": "notProvided",
+    "parts": []
+   },
+   {
+    "key": "balance.longTermDebt",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Term debt (non-current)",
+      "printed": "85,750",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalDebt",
+    "column": "prior",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.totalLiabilities",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total liabilities",
+      "printed": "308,030",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalStockholdersEquity",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total shareholders’ equity",
+      "printed": "56,950",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.totalEquity",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total shareholders’ equity",
+      "printed": "56,950",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.retainedEarnings",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Accumulated deficit",
+      "printed": "(19,154)",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "balance.operatingLeaseLiabilities",
+    "column": "prior",
+    "status": "notProvided",
+    "parts": []
+   },
+   {
+    "key": "balance.operatingLeaseLiabilitiesCurrent",
+    "column": "prior",
+    "status": "notProvided",
+    "parts": []
+   },
+   {
+    "key": "balance.noncontrollingInterest",
+    "column": "prior",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.temporaryEquity",
+    "column": "prior",
+    "status": "none",
+    "parts": []
+   },
+   {
+    "key": "balance.totalLiabilitiesAndEquity",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Total liabilities and shareholders’ equity",
+      "printed": "364,980",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   },
+   {
+    "key": "fixedAssets.propertyPlantEquipmentNet",
+    "column": "prior",
+    "status": "value",
+    "parts": [
+     {
+      "page": 42,
+      "label": "Property, plant and equipment, net",
+      "printed": "45,680",
+      "units": "millions",
+      "periodEnd": "2024-09-28",
+      "sign": 1
+     }
+    ]
+   }
+  ]
+ }
+}

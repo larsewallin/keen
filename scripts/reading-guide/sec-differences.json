@@ -1,0 +1,351 @@
+{
+ "fetchedAt": "2026-10-14T00:00:00.000Z",
+ "rows": [
+  {
+   "id": "finance-lease-current",
+   "ticker": "MSFT",
+   "fiscalYear": 2026,
+   "lines": [
+    "balance.shortTermDebt",
+    "balance.longTermDebt"
+   ],
+   "secM": {
+    "balance.shortTermDebt": 9227,
+    "balance.longTermDebt": 97661
+   },
+   "guideM": {
+    "balance.shortTermDebt": 13517,
+    "balance.longTermDebt": 93371
+   },
+   "scoreSec": 89,
+   "scoreGuide": 89,
+   "diff": 0,
+   "ratios": [
+    "liquidityCoverage 8.20 -> 7.70"
+   ]
+  },
+  {
+   "id": "finance-lease-noncurrent",
+   "ticker": "IDA",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.longTermDebt"
+   ],
+   "secM": {
+    "balance.longTermDebt": 3331.038
+   },
+   "guideM": {
+    "balance.longTermDebt": 3547.733
+   },
+   "scoreSec": 73,
+   "scoreGuide": 69,
+   "diff": -4,
+   "ratios": [
+    "debtToEBITDA 6.01 -> 4.80"
+   ]
+  },
+  {
+   "id": "finance-lease-noncurrent",
+   "ticker": "XOM",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.longTermDebt"
+   ],
+   "secM": {
+    "balance.longTermDebt": 34241
+   },
+   "guideM": {
+    "balance.longTermDebt": 34350
+   },
+   "scoreSec": 72,
+   "scoreGuide": 72,
+   "diff": 0,
+   "ratios": []
+  },
+  {
+   "id": "parent-equity",
+   "ticker": "UNH",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.totalStockholdersEquity"
+   ],
+   "secM": {
+    "balance.totalStockholdersEquity": 100090
+   },
+   "guideM": {
+    "balance.totalStockholdersEquity": 94110
+   },
+   "scoreSec": 80,
+   "scoreGuide": 80,
+   "diff": 0,
+   "ratios": []
+  },
+  {
+   "id": "parent-net-income",
+   "ticker": "AR",
+   "fiscalYear": 2025,
+   "lines": [
+    "income.netIncome"
+   ],
+   "secM": {
+    "income.netIncome": 674.567
+   },
+   "guideM": {
+    "income.netIncome": 634.418
+   },
+   "scoreSec": 70,
+   "scoreGuide": 70,
+   "diff": 0,
+   "ratios": [
+    "netMargin 4.43 -> 4.32",
+    "roa 5.51 -> 5.36"
+   ]
+  },
+  {
+   "id": "parent-net-income",
+   "ticker": "CAT",
+   "fiscalYear": 2025,
+   "lines": [
+    "income.netIncome"
+   ],
+   "secM": {
+    "income.netIncome": 8882
+   },
+   "guideM": {
+    "income.netIncome": 8884
+   },
+   "scoreSec": 67,
+   "scoreGuide": 67,
+   "diff": 0,
+   "ratios": []
+  },
+  {
+   "id": "restricted-cash",
+   "ticker": "AR",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.cashAndCashEquivalents"
+   ],
+   "secM": {
+    "balance.cashAndCashEquivalents": 210
+   },
+   "guideM": {
+    "balance.cashAndCashEquivalents": 0
+   },
+   "scoreSec": 70,
+   "scoreGuide": 65,
+   "diff": -5,
+   "ratios": [
+    "liquidityCoverage 5.41 -> 2.11",
+    "cashToAssets 2.64 -> 1.26",
+    "quickRatio 3.09 -> 1.67"
+   ]
+  },
+  {
+   "id": "vie-receivables",
+   "ticker": "DUK",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.netReceivables"
+   ],
+   "secM": {
+    "balance.netReceivables": 4214
+   },
+   "guideM": {
+    "balance.netReceivables": 4230
+   },
+   "scoreSec": 67,
+   "scoreGuide": 67,
+   "diff": 0,
+   "ratios": [
+    "quickRatio 2.49 -> 2.50"
+   ]
+  },
+  {
+   "id": "marketable-securities",
+   "ticker": "KO",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.shortTermInvestments",
+    "balance.cashAndShortTermInvestments"
+   ],
+   "secM": {
+    "balance.shortTermInvestments": 3602,
+    "balance.cashAndShortTermInvestments": 13872
+   },
+   "guideM": {
+    "balance.shortTermInvestments": 5536,
+    "balance.cashAndShortTermInvestments": 15806
+   },
+   "scoreSec": 89,
+   "scoreGuide": 90,
+   "diff": 1,
+   "ratios": [
+    "liquidityCoverage 10.06 -> 10.50",
+    "quickRatio 5.30 -> 5.39"
+   ]
+  },
+  {
+   "id": "revenue-other-income",
+   "ticker": "XOM",
+   "fiscalYear": 2025,
+   "lines": [
+    "income.revenue"
+   ],
+   "secM": {
+    "income.revenue": 332238
+   },
+   "guideM": {
+    "income.revenue": 323905
+   },
+   "scoreSec": 72,
+   "scoreGuide": 72,
+   "diff": 0,
+   "ratios": [
+    "netMargin 3.93 -> 3.95"
+   ]
+  },
+  {
+   "id": "face-lease-interest",
+   "ticker": "WMT",
+   "fiscalYear": 2026,
+   "lines": [
+    "income.interestExpense"
+   ],
+   "secM": {
+    "income.interestExpense": 2701
+   },
+   "guideM": {
+    "income.interestExpense": 2799
+   },
+   "scoreSec": 73,
+   "scoreGuide": 73,
+   "diff": 0,
+   "ratios": []
+  },
+  {
+   "id": "capex-leased-equipment",
+   "ticker": "CAT",
+   "fiscalYear": 2025,
+   "lines": [
+    "cashFlow.capitalExpenditure"
+   ],
+   "secM": {
+    "cashFlow.capitalExpenditure": -2821
+   },
+   "guideM": {
+    "cashFlow.capitalExpenditure": -4286
+   },
+   "scoreSec": 67,
+   "scoreGuide": 66,
+   "diff": -1,
+   "ratios": [
+    "liquidityCoverage 3.28 -> 2.17",
+    "fcfToDebt 5.06 -> 4.73"
+   ]
+  },
+  {
+   "id": "capex-unproved-property",
+   "ticker": "AR",
+   "fiscalYear": 2025,
+   "lines": [
+    "cashFlow.capitalExpenditure"
+   ],
+   "secM": {
+    "cashFlow.capitalExpenditure": -944.003
+   },
+   "guideM": {
+    "cashFlow.capitalExpenditure": -1073.25
+   },
+   "scoreSec": 70,
+   "scoreGuide": 69,
+   "diff": -1,
+   "ratios": [
+    "liquidityCoverage 5.41 -> 3.48"
+   ]
+  },
+  {
+   "id": "receivables-financing",
+   "ticker": "VST",
+   "fiscalYear": 2025,
+   "lines": [
+    "balance.shortTermDebt"
+   ],
+   "secM": {
+    "balance.shortTermDebt": 3001
+   },
+   "guideM": {
+    "balance.shortTermDebt": 4226
+   },
+   "scoreSec": 43,
+   "scoreGuide": 42,
+   "diff": -1,
+   "ratios": [
+    "debtToEBITDA 4.40 -> 3.67",
+    "fcfToDebt 2.32 -> 2.21"
+   ]
+  }
+ ],
+ "together": [
+  {
+   "ticker": "MSFT",
+   "scoreSec": 89,
+   "scoreGuide": 89,
+   "diff": 0
+  },
+  {
+   "ticker": "IDA",
+   "scoreSec": 73,
+   "scoreGuide": 69,
+   "diff": -4
+  },
+  {
+   "ticker": "XOM",
+   "scoreSec": 72,
+   "scoreGuide": 72,
+   "diff": 0
+  },
+  {
+   "ticker": "UNH",
+   "scoreSec": 80,
+   "scoreGuide": 80,
+   "diff": 0
+  },
+  {
+   "ticker": "AR",
+   "scoreSec": 70,
+   "scoreGuide": 63,
+   "diff": -7
+  },
+  {
+   "ticker": "CAT",
+   "scoreSec": 67,
+   "scoreGuide": 66,
+   "diff": -1
+  },
+  {
+   "ticker": "DUK",
+   "scoreSec": 67,
+   "scoreGuide": 67,
+   "diff": 0
+  },
+  {
+   "ticker": "KO",
+   "scoreSec": 89,
+   "scoreGuide": 90,
+   "diff": 1
+  },
+  {
+   "ticker": "WMT",
+   "scoreSec": 73,
+   "scoreGuide": 73,
+   "diff": 0
+  },
+  {
+   "ticker": "VST",
+   "scoreSec": 43,
+   "scoreGuide": 42,
+   "diff": -1
+  }
+ ]
+}

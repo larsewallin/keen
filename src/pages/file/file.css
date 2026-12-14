@@ -1,0 +1,119 @@
+/* Company file and the Rated companies list. */
+.file-head { align-items: flex-start; }
+.tabpanel { display: flex; flex-direction: column; gap: 20px; }
+.score-tab { display: flex; flex-direction: column; gap: 14px; }
+
+/* score by category */
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.bar-track { height: 10px; background: var(--track); border-radius: 2px; overflow: hidden; display: block; }
+.bar-fill { display: block; height: 10px; background: var(--bar); border-radius: 2px; }
+.bar-fill.low { background: var(--bar-low); }
+.num { text-align: right; white-space: nowrap; }
+.rule-lines { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.rule-lines li { display: flex; justify-content: space-between; gap: 12px; }
+.rule-lines li > .mono { white-space: nowrap; flex: 0 0 auto; }   /* "84 → 87" never stacks on a phone (2026-10-24) */
+.total-line { display: flex; justify-content: space-between; border-top: 1px solid var(--hair); padding-top: 12px; font-weight: 600; }
+
+/* flags */
+.flag-list { list-style: none; margin: 0; padding: 0; }
+.flag-fold { border-top: 1px solid var(--hair); padding-top: 10px; }
+.flag-fold > summary, .flag-items > summary { cursor: pointer; min-height: var(--target); display: flex; align-items: center; color: var(--accent); }
+.flag-fold > summary { font-weight: 500; }
+.flag-items > summary { min-height: 32px; }
+.flag-items ul { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.flag { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--hair); }
+.flag:first-child { border-top: 0; padding-top: 0; }
+.flag-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.flag-title { font-weight: 500; }
+
+/* filed -> signed */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.step { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 48px; align-items: center; gap: 12px; }
+.step-label { display: flex; flex-direction: column; min-width: 0; }
+.step-track { position: relative; height: 22px; background: var(--bg); border-radius: 4px; display: block; }
+.step-fill { position: absolute; top: 0; height: 22px; border-radius: 3px; background: var(--bar); }
+.step-fill.up { background: var(--good); }
+.step-fill.down { background: var(--accent); }
+
+/* Rated companies */
+.files-table { min-width: 860px; }
+.files-table .big-num { font-size: 15px; }
+.row-link { color: var(--ink); font-weight: 500; display: inline-flex; align-items: center; min-height: var(--target); }
+.row-earlier th, .row-earlier td { background: var(--surface-sunken); }
+.row-earlier th { padding-left: 26px; font-weight: 400; }
+.link-button { background: none; border: 0; padding: 6px 0; min-height: var(--target); color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.actions { white-space: nowrap; text-align: right; }
+.confirm { display: inline-flex; gap: 6px; align-items: center; }
+
+
+@media (max-width: 599px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar-row .bar-track { grid-column: 1 / -1; grid-row: 2; }
+  .step { grid-template-columns: minmax(0, 1fr) 48px; }
+  .step .step-track { grid-column: 1 / -1; grid-row: 2; }
+  .stat-value .big { font-size: 30px; }
+}
+
+/* Statements and Data sources */
+.statements-tab, .sources-tab { display: flex; flex-direction: column; gap: 14px; }
+.facts { display: flex; flex-direction: column; gap: 8px; }
+.facts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; margin: 0; }
+.facts-list div { display: flex; flex-direction: column; min-width: 0; }
+.facts-list dt { font-size: 12px; color: var(--muted); }
+.facts-list dd { margin: 0; overflow-wrap: anywhere; }
+/* an accession number is one token: never broken at its hyphens; a full row when two columns are too narrow for it (2026-10-24) */
+.facts-list .fact-id dd { white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 599px) { .facts-list .fact-id { grid-column: 1 / -1; } }
+.statement-table { min-width: 560px; }
+.statement-table tbody th { font-weight: 400; }
+.source-cell { color: var(--muted); overflow-wrap: anywhere; max-width: 420px; }
+.badge { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--pill-filed-bg); color: var(--pill-filed-fg); vertical-align: 1px; }
+.badge-approximate, .badge-missing { background: var(--pill-medium-bg); color: var(--pill-medium-fg); }
+.badge-derived, .badge-computed, .badge-printed { background: var(--pill-low-bg); color: var(--pill-low-fg); }
+.badge-exception { background: var(--pill-high-bg); color: var(--pill-high-fg); }
+.line-absent th, .line-absent td { color: var(--muted); }
+.applied-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.applied-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--hair); }
+.applied-list li:first-child { border-top: 0; padding-top: 0; }
+.sources-table { min-width: 980px; }
+.sources-table .group-row th { background: var(--bg); font-family: var(--serif); font-size: 15px; padding-top: 12px; }
+.inputs-cell { min-width: 260px; }
+.inputs-cell div { overflow-wrap: anywhere; }
+.state { font-weight: 500; }
+.state-missing { color: var(--pill-high-fg); }
+.state-derivable-approximate- { color: var(--pill-medium-fg); }
+/* the input-state legend under Inputs per ratio (owner, 2026-10-23) */
+.state-legend { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.state-legend > div { display: contents; }
+.state-legend dt, .state-legend dd { margin: 0; }
+@media (max-width: 480px) { .state-legend { grid-template-columns: 1fr; } .state-legend dd { margin-bottom: 4px; } }
+.coverage-parts { margin-top: 6px; font-weight: 400; }
+.coverage-parts summary { cursor: pointer; color: var(--accent); font-size: 12px; min-height: var(--target); display: flex; align-items: center; }
+.coverage-parts ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+.cell-note { display: block; margin-top: 4px; }
+.score-type-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+
+/* Payment experience (V1 build step 4) */
+.pay-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.table .cell-sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.pay-removed th, .pay-removed td { color: var(--muted); }
+.pay-versions summary { cursor: pointer; min-height: var(--target); display: flex; align-items: center; }
+/* the Signals panel's folds: a full tap target (phone check 2026-10-19) */
+.sig-sum { cursor: pointer; min-height: var(--target); display: flex; align-items: center; }
+.pay-versions ol { margin: 4px 0 0; padding-left: 18px; }
+
+/* AI-written summary (display only) */
+.summary-label { color: var(--muted); }
+.summary-text { line-height: 1.6; }
+.summary-points { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.summary-sources > summary { cursor: pointer; color: var(--accent); min-height: 32px; display: flex; align-items: center; }
+.summary-sources ol { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.summary-sources ul { margin: 2px 0 0; padding-left: 16px; }
+.review-section { display: flex; flex-direction: column; gap: 4px; }
+.review-h { margin: 0; font-size: 14px; font-weight: 600; }
+/* Feedback on a file (beta readiness, 2026-10-19) */
+.feedback-form { display: flex; flex-direction: column; gap: 8px; max-width: 60ch; }
+.feedback-kinds { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.feedback-kind { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); }
+.feedback-form textarea { width: 100%; resize: vertical; }

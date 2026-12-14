@@ -1,0 +1,28 @@
+.DS_Store
+.env
+.env.local
+node_modules/
+# a worktree's link to the main checkout's folders is a file, not a folder: ignore the name too (2026-10-24)
+/node_modules
+/.cache
+dist/
+*.log
+.claude/settings.local.json
+
+
+# Vite: local env files (contain API keys)
+*.local
+
+.vercel
+
+# Supabase CLI link state (project ref, versions)
+supabase/.temp/
+
+# SEC data-verification harness cache (scripts/verify-sec-data.mjs)
+.cache/
+research/bands-candidate/engine/
+
+# Moody's methodology PDFs: licensed, never redistributed (only cited figures go in docs/source-register-2026-10.json)
+Moodys/
+# S&P methodology PDFs: the same rule (cited figures only, in the source register)
+SP/

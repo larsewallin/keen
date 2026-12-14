@@ -1,0 +1,7 @@
+# Never upload local env files (they hold API keys and Vite would bundle them into the public JS)
+.env
+.env.*
+!.env.local.example
+*.local
+node_modules
+dist

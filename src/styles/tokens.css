@@ -1,0 +1,54 @@
+/* Design tokens, direction B "institutional" (owner's decision 2026-10-16; design step 0, docs/design-step0-2026-10.md).
+   Deep navy navigation, heavenly blue primary, cool white and grey surfaces, square-ish corners. One family, Public Sans
+   (SIL Open Font License 1.1, self-hosted with @fontsource/public-sans), with tabular numerals so figures align.
+   Amber and red are for flags only (the high and medium pills, data-quality badges, errors and the low-category bar), and
+   the disclaimer's outline (owner, 2026-10-27), which reuses the high flag's red.
+   Every text pair meets WCAG AA on its background; borders and the focus ring 3:1 (src/styles/tokens.test.js). */
+:root {
+  --bg: #F1F3F6;          /* page */
+  --surface: #FFFFFF;     /* cards */
+  --surface-sunken: #F6F8FA; /* preview boxes, earlier-version rows */
+  --surface-good: #EDF5F0;   /* the current accepted proposal */
+  --ink: #0B1B33;         /* text (15.5:1 on --bg) */
+  --muted: #46556B;       /* secondary text (6.8:1 on --bg) */
+  --line: #D5DBE3;        /* borders on --bg */
+  --line-soft: #DFE4EA;   /* card borders */
+  --hair: #E9EDF2;        /* rules inside cards */
+  --track: #E6EAF0;       /* bar tracks */
+
+  --nav-bg: #0B1F3F;
+  --nav-ink: #EEF3FA;
+  --nav-muted: #A9B8CD;
+  --nav-active: #17325E;
+  --brand-sky: #2B94FF; /* the mark's blue arm: graphics on navy only, never text on white */
+  --nav-active-ink: #FFFFFF;
+  --nav-rule: #1C3765;
+  --backdrop: rgba(11, 27, 51, 0.55); /* behind modals */
+
+  --accent: #1D5FB8;      /* primary, links (6.2:1 on white) */
+  --accent-dark: #164A90;
+  --accent-light: #7FB3F2;
+  --good: #1E6B47;
+
+  --pill-high-bg: #F9E1DF;  --pill-high-fg: #8E1B17;
+  --pill-medium-bg: #FBEDC6; --pill-medium-fg: #714500;
+  --pill-low-bg: #E2EAF5;   --pill-low-fg: #1C3F6E;
+  --pill-filed-bg: #EBEEF2; --pill-filed-fg: #33404F;
+  --pill-agreed-bg: #DCEEE4; --pill-agreed-fg: #134E33;
+
+  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--sans);    /* figures use the text face with tabular numerals */
+  --serif: var(--sans);   /* headings and the brand name use the text face */
+  --numerals: tabular-nums;
+
+  --bar: #1D5FB8;         /* score-by-category bars */
+  --bar-low: #A87000;     /* a category below its low point (a flag colour) */
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --target: 44px;         /* minimum touch target */
+  --disclaimer-line: var(--pill-high-fg); /* the disclaimer box's outline (6.5:1 on --bg, 1.4.11) */
+  --line-strong: #6F7E92; /* form-control borders (4.1:1 on white: WCAG 1.4.11) */
+  --focus: 0 0 0 3px var(--accent);               /* 6.2:1 on white */
+  --focus-on-dark: 0 0 0 3px var(--accent-light); /* 7.5:1 on --nav-bg */
+}

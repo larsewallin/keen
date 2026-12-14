@@ -1,0 +1,554 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Keen API",
+    "version": "1",
+    "description": "Keen scores companies 0-100 for short-term trade-credit risk from their annual financial statements. Server to server, by key. Not a credit rating. For corporates' internal analysis use only. Not for banks or financial institutions."
+  },
+  "servers": [
+    {
+      "url": "https://keencredit.co"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A Keen API key"
+      }
+    },
+    "schemas": {
+      "Score": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "Very strong",
+              "Strong",
+              "Adequate",
+              "Watch",
+              "Elevated risk",
+              "High risk"
+            ]
+          },
+          "band": {
+            "type": "string",
+            "description": "The same as label"
+          },
+          "model_version": {
+            "type": "string",
+            "example": "keen-r120"
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "company": {
+            "type": "object",
+            "properties": {
+              "ticker": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cik": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "filing": {
+            "type": "object",
+            "properties": {
+              "form": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fiscal_year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "accession": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "filed": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subsector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "negative",
+                    "positive"
+                  ]
+                }
+              }
+            }
+          },
+          "data_used": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "sec_10k",
+                "statements"
+              ]
+            }
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": "string",
+            "enum": [
+              "unauthorized",
+              "method_not_allowed",
+              "invalid_input",
+              "rate_limited",
+              "insufficient_data",
+              "unavailable",
+              "not_found"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/api/v1/score": {
+      "post": {
+        "summary": "Score a company",
+        "description": "A ticker gives the Filed score from the latest SEC 10-K. A company without a ticker is scored from its statements in the template shape (GET /api/v1/template). Nothing is saved.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "company": {
+                    "type": "object",
+                    "properties": {
+                      "ticker": {
+                        "type": "string"
+                      },
+                      "legal_name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "statements": {
+                    "type": "object",
+                    "description": "{ version, answers, current, prior, earlierYears } as GET /api/v1/template describes"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Score"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "405": {
+            "description": "POST only"
+          },
+          "422": {
+            "description": "No score for this company (insufficient_data, with the reason): unknown-ticker, no-10k, foreign-filer, non-usd, missing-required, bank, not-covered, classification-needed, no-ticker, framework, currency, blocked, needs-confirmation, not-enough-data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited (Retry-After)"
+          },
+          "502": {
+            "description": "Unavailable"
+          },
+          "503": {
+            "description": "SEC is busy (Retry-After)"
+          }
+        }
+      }
+    },
+    "/api/v1/template": {
+      "get": {
+        "summary": "The statement template",
+        "description": "The lines, answers, statuses, units, bases and sub-sectors a company without a ticker is sent with.",
+        "responses": {
+          "200": {
+            "description": "The template"
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          }
+        }
+      }
+    },
+    "/api/v1/explain": {
+      "post": {
+        "summary": "Explain a score",
+        "description": "The score with its full breakdown: every scored ratio with its value, benchmarks and points, the industry-risk multiplier, every limit that applied, coverage and what could raise the score. Same answer as the MCP tool explain_score.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "company": {
+                    "type": "object",
+                    "properties": {
+                      "ticker": {
+                        "type": "string"
+                      },
+                      "legal_name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "statements": {
+                    "type": "object",
+                    "description": "As GET /api/v1/template describes"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The breakdown"
+          },
+          "400": {
+            "description": "See /api/v1/score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "422": {
+            "description": "See /api/v1/score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "SEC is busy (Retry-After)"
+          }
+        }
+      }
+    },
+    "/api/v1/what-if": {
+      "post": {
+        "summary": "Score with adjustments",
+        "description": "The Filed and Adjusted scores after adjustments, never saved. Same answer as the MCP tool what_if.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "company": {
+                    "type": "object",
+                    "properties": {
+                      "ticker": {
+                        "type": "string"
+                      },
+                      "legal_name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "statements": {
+                    "type": "object",
+                    "description": "As GET /api/v1/template describes"
+                  },
+                  "adjustments": {
+                    "type": "object",
+                    "description": "ebitda_restatement {amount|value, cash}, corrections [{field, value}], additional_debt [{type, amount, due_within_12_months}], obligations_12m [{type, amount}], committed_credit_lines, confirm_no_borrowings"
+                  }
+                },
+                "required": [
+                  "adjustments"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Filed and Adjusted scores"
+          },
+          "400": {
+            "description": "See /api/v1/score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "422": {
+            "description": "See /api/v1/score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        }
+      }
+    },
+    "/api/v1/read": {
+      "post": {
+        "summary": "Read a document into statements (your own AI key)",
+        "description": "A PDF, photo, Excel, CSV or Word document read into proposed statements in the template's shape, every line with its printed sources. Never a score. Send your own Anthropic API key in X-Keen-AI-Key: used for this request only, never stored, logged or returned.",
+        "parameters": [
+          {
+            "name": "X-Keen-AI-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sk-ant-"
+            },
+            "description": "Your Anthropic API key, used for this request only"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "document"
+                ],
+                "properties": {
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "document": {
+                    "type": "object",
+                    "required": [
+                      "content_base64"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "content_base64": {
+                        "type": "string",
+                        "contentEncoding": "base64"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Proposed statements, lines with sources, checks, usage"
+          },
+          "400": {
+            "description": "invalid_input, ai_key_required or invalid_ai_key"
+          },
+          "401": {
+            "description": "Missing or wrong Keen key"
+          },
+          "413": {
+            "description": "Too large (about 3 MB hosted)"
+          },
+          "415": {
+            "description": "Unsupported document"
+          },
+          "422": {
+            "description": "Unreadable"
+          },
+          "429": {
+            "description": "Rate limited (Keen or your AI provider)"
+          },
+          "502": {
+            "description": "AI provider unavailable"
+          }
+        }
+      }
+    }
+  }
+}

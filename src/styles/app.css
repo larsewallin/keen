@@ -1,0 +1,296 @@
+/* The File app: shell, typography and shared components. Layout is mobile-first; the sidebar becomes a top bar
+   with a menu drawer below 900px. Component CSS that belongs to one page lives next to it. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45; font-variant-numeric: var(--numerals); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid transparent; box-shadow: var(--focus); border-radius: var(--radius-sm); }   /* transparent outline: visible in forced-colours mode */
+/* inside horizontal scroll boxes an outer ring would be clipped: draw it inside */
+.tabs :focus-visible, .table-wrap :focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+.sidebar :focus-visible, .topbar :focus-visible { box-shadow: var(--focus-on-dark); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: 34px; letter-spacing: -0.015em; line-height: 1.15; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 12px; top: -100px; z-index: 100; padding: 12px 16px; background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); }
+.skip-link:focus, .skip-link:focus-visible { top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.mono { font-family: var(--mono); font-weight: 500; }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* ---- shell ---- */
+.app { display: flex; }
+.sidebar {
+  flex: 0 0 232px; background: var(--nav-bg); color: var(--nav-ink); padding: 24px 16px;
+  display: flex; flex-direction: column; gap: 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; min-height: var(--target); color: var(--nav-ink); text-decoration: none; }
+/* the wordmark (owner, 2026-10-23): "keen" in lowercase, Public Sans 700; the text stays the product name (Keen) */
+.brand-name { font-family: var(--sans); font-size: 26px; font-weight: 700; letter-spacing: -0.04em; text-transform: lowercase; }
+.signin-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); margin: 0 0 16px; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-heading { padding: 0 12px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nav-muted); }
+.nav-link {
+  display: flex; align-items: center; min-height: var(--target); padding: 0 12px; border-radius: var(--radius-sm);
+  color: var(--nav-ink); text-decoration: none;
+}
+.nav-link:hover { background: var(--nav-active); color: var(--nav-active-ink); }
+.nav-link[aria-current="page"] { background: var(--nav-active); color: var(--nav-active-ink); font-weight: 500; }
+.nav-note { margin-top: auto; padding: 12px; border-top: 1px solid var(--nav-rule); font-size: 12px; color: var(--nav-muted); }
+.main { flex: 1 1 auto; min-width: 0; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; }
+
+.topbar { display: none; }
+@media (max-width: 899px) {
+  .app { flex-direction: column; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 20;
+    background: var(--nav-bg); color: var(--nav-ink); padding: 6px 12px 6px 16px;
+  }
+  .menu-button {
+    min-height: var(--target); min-width: var(--target); padding: 0 12px; border: 1px solid var(--nav-rule); border-radius: var(--radius-sm);
+    background: transparent; color: var(--nav-ink); font: inherit; cursor: pointer;
+  }
+  .sidebar { display: none; }
+  .sidebar .brand { display: none; }   /* the top bar shows it */
+  .sidebar.open {
+    display: flex; position: fixed; z-index: 30; inset: var(--menu-top, 56px) 0 0 0; height: auto; width: 100%;
+  }
+  .main { padding: 20px 16px 32px; }
+  h1 { font-size: 28px; }
+}
+
+
+/* ---- page header ---- */
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.page-head > div:not(.segmented) { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.crumbs { font-size: 13px; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+/* the file page's way back (owner, 2026-10-19): a clear link above the company name, a full touch target */
+.back-link { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+/* "Score a company" ticker box at the top of every page but the Score page itself */
+.quickbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.quickbar .score-form { max-width: 100%; }
+.quickbar .score-form [aria-live] p, .quickbar .score-form .notice { margin-top: 8px; }
+@media (max-width: 600px) {
+  .quickbar { justify-content: stretch; }
+  .quickbar .score-form, .quickbar .form-row { width: 100%; }
+  .quickbar .form-row .input { flex: 1 1 140px; width: auto !important; min-width: 0; }
+}
+.meta { color: var(--muted); }
+
+/* ---- cards, grids ---- */
+.card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card-fit { align-self: start; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card-head .small { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.stat { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stat-label { font-size: 13px; color: var(--muted); }
+.stat-value { display: flex; align-items: baseline; gap: 6px; }
+.stat-value .big { font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 1; }
+.stat-value .big.mid { font-size: 34px; }
+.stat-sub { font-size: 12px; color: var(--muted); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px; }
+
+/* ---- forms, buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--target); padding: 0 18px;
+  border: 0; border-radius: var(--radius-sm); background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+.btn:disabled, .btn:disabled:hover { background: var(--track); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); cursor: not-allowed; }   /* plainly inactive, not a pale primary (item 31) */
+.btn-quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+.btn-quiet:hover { background: var(--surface); color: var(--ink); }
+.btn-danger { background: var(--pill-high-fg); }
+.btn-small { min-height: 36px; padding: 0 12px; font-size: 13px; }
+.input, .select {
+  min-height: var(--target); padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--surface); font: inherit; color: var(--ink); max-width: 100%;
+}
+.form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ---- pills ---- */
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.pill-high { background: var(--pill-high-bg); color: var(--pill-high-fg); }
+.pill-medium { background: var(--pill-medium-bg); color: var(--pill-medium-fg); }
+.pill-low { background: var(--pill-low-bg); color: var(--pill-low-fg); }
+.pill-filed { background: var(--pill-filed-bg); color: var(--pill-filed-fg); }
+.pill-agreed, .pill-signed { background: var(--pill-agreed-bg); color: var(--pill-agreed-fg); }
+
+/* ---- tables ---- */
+.table-wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }   /* relative: keeps visually hidden labels inside the scroll box */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table thead tr { background: var(--bg); color: var(--muted); }
+.table th, .table td { padding: 10px; text-align: left; vertical-align: top; }
+.table th { font-weight: 500; }
+.table tbody tr { border-top: 1px solid var(--hair); }
+.table tbody th { font-weight: 500; }
+.table .num { text-align: right; font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.table th.num { font-family: var(--sans); }   /* headers stay in the text font; mono is for the figures */
+
+/* ---- tabs (WAI-ARIA tabs pattern) ---- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+/* below 600px the tabs wrap onto a second row instead of scrolling out of sight (phone check 2026-10-19) */
+@media (max-width: 600px) {
+  .tabs { flex-wrap: wrap; overflow-x: visible; }
+  .tabs.more-right { -webkit-mask-image: none; mask-image: none; }
+  /* the file header's score type, requests and Send feedback in one row under the name (phone check, 2026-10-24) */
+  .page-head.file-head > div.score-type-label { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+}
+/* on a phone the four file tabs sit in two even rows, never three and one (phone check, 2026-10-24) */
+@media (max-width: 440px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .tabs .tab { padding: 0 8px; }
+}
+.tab {
+  min-height: var(--target); padding: 0 16px; border: 0; border-bottom: 2px solid transparent; background: transparent;
+  font: inherit; color: var(--muted); cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+}
+.tab[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
+.tab:hover { color: var(--ink); }
+
+/* ---- segmented control (Filed / Agreed) ---- */
+.segmented { display: flex; flex-direction: row; flex-wrap: nowrap; white-space: nowrap; flex: 0 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 3px; }
+.segmented button {
+  min-height: var(--target); padding: 0 14px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: inherit; cursor: pointer;
+}
+.segmented button[aria-pressed="true"] { background: var(--nav-bg); color: #fff; font-weight: 500; }
+
+/* ---- states ---- */
+.notice { background: var(--surface); border: 1px solid var(--line-soft); border-left: 4px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.notice-error { border-left-color: var(--pill-high-fg); }
+.notice-info { border-left-color: var(--pill-low-fg); }
+.notice-warn { border-left-color: var(--pill-medium-fg); }
+.notice h2 { font-size: 17px; }
+.empty { text-align: center; padding: 32px 16px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+.standalone-link { display: inline-flex; align-items: center; min-height: var(--target); align-self: flex-start; }
+.footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
+
+/* phone: after the base rules so it wins */
+@media (max-width: 599px) {
+  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stats > .stat:has(.score-label) { grid-column: 1 / -1; }   /* the score with its label takes the full row */
+  .stats { grid-auto-flow: row dense; }
+  .stats > .stat:has(.stat-note) { grid-column: 1 / -1; }   /* the coverage with its explanation too; the short cards pair up (2026-10-24) */
+  .stat { padding: 14px; }
+  .stat-value .big, .stat-value .big.mid { font-size: 30px; }
+  .card { padding: 16px; }
+  .page-head .form-row { width: 100%; }
+  .page-head .form-row .input { flex: 1 1 160px; }
+}
+/* touch screens: small buttons grow to the full touch target */
+@media (max-width: 899px), (pointer: coarse) {
+  .btn-small { min-height: var(--target); }
+}
+/* Settings */
+.settings-form { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 13px; color: var(--muted); }
+
+/* reduced motion: no transitions, animations or smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+h1:focus:not(:focus-visible), h2:focus:not(:focus-visible) { box-shadow: none; }
+/* accounts (step 5) */
+.auth-main { max-width: 640px; margin: 0 auto; }
+.nav-email { padding: 0 12px; font-size: 13px; color: var(--nav-ink); overflow-wrap: anywhere; }
+.nav-signout { background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+
+/* V1 invite-only beta */
+/* the disclaimer at the top and bottom of every page (owner, 2026-10-27): a red-outlined box, text in ink on white */
+.beta-banner { display: block; margin: 8px 16px; padding: 8px 12px; border: 2px solid var(--disclaimer-line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-size: 13px; line-height: 1.45; }
+.beta-banner-bottom { margin-top: 24px; }
+.beta-banner-demo { margin-top: 0; border-color: var(--pill-medium-fg); }   /* the shared demo's notice, under the beta box */
+/* the signed-out bar above the public About page */
+.public-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; background: var(--nav-bg); }
+.public-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--nav-ink); text-decoration: none; font-weight: 700; font-size: 18px; }
+.public-main { max-width: 1140px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+/* the public pages (owner, 2026-11-08): the bar's links, the home page, the robot check's box, the sign-up line */
+.public-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.public-links a:not(.btn) { color: var(--nav-ink); }
+.public-home { max-width: 720px; display: grid; gap: 12px; padding: 24px 0; }
+.public-home h1 { margin: 0; }
+.public-home p { margin: 0; }
+.turnstile-box:empty { display: none; }
+.signup-line a { font-weight: 600; }
+/* the banner spans the top of every page, above the sidebar's logo and the phone's top bar (owner, 2026-10-24) */
+.app-frame { display: flex; flex-direction: column; min-height: 100vh; }
+.app-frame > .app { flex: 1 1 auto; min-height: 0; }
+.app-frame > .auth-main { width: 100%; box-sizing: border-box; }
+.terms-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.terms-check { display: flex; align-items: center; gap: 10px; min-height: var(--target); }
+.terms-check input { width: 24px; height: 24px; margin: 0; flex: 0 0 auto; }
+.soon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.soon-list li { display: grid; grid-template-columns: minmax(140px, 200px) 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.soon-name { font-weight: 600; }
+@media (max-width: 600px) { .soon-list li { grid-template-columns: 1fr auto; } .soon-line { grid-column: 1 / -1; grid-row: 2; color: var(--muted); font-size: 13px; } }
+.terms-form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+
+/* Score label next to a score (beta): label, tag and the measured rate of its range */
+.score-label { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.score-label-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.score-label-rate { margin: 0; font-size: 12px; line-height: 1.45; }
+
+/* Wide tables on a phone (ui-final-touches items 2, 24, 28): below 600px each row becomes a stacked card; every cell
+   names its column (data-label), the header row is kept for screen readers only. */
+@media (max-width: 599px) {
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-stack, .table-stack tbody, .table-stack tr, .table-stack th, .table-stack td { display: block; width: 100%; }
+  table.table-stack, table.table-stack td { min-width: 0; }   /* a page's min-width for the wide layout does not apply */
+  .table-stack tbody tr { padding: 12px 0; }
+  .table-stack tbody tr:first-child { border-top: 0; }
+  .table-stack th, .table-stack td { padding: 3px 0; text-align: left; white-space: normal; }
+  .table-stack td.num { text-align: left; }
+  .table-stack td[data-label] { padding-left: 132px; position: relative; }
+  .table-stack td[data-label]::before { content: attr(data-label); position: absolute; left: 0; top: 4px; width: 124px; color: var(--muted); font-family: var(--sans); font-weight: 400; font-size: 12px; line-height: 1.3; }
+  .table-stack td.actions { padding-top: 8px; }
+  .table-stack tr.table-stack-group { padding: 10px 0 4px; }
+}
+/* The Rated companies table stacks from the top-bar layout down (below 900px): its eight columns need about 870px
+   (review of 2026-10-18: the Period column was clipped at about 780px). The same rules as above. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .table-stack-md thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-stack-md, .table-stack-md tbody, .table-stack-md tr, .table-stack-md th, .table-stack-md td { display: block; width: 100%; }
+  table.table-stack-md, table.table-stack-md td { min-width: 0; }
+  .table-stack-md tbody tr { padding: 12px 0; }
+  .table-stack-md tbody tr:first-child { border-top: 0; }
+  .table-stack-md th, .table-stack-md td { padding: 3px 0; text-align: left; white-space: normal; }
+  .table-stack-md td.num { text-align: left; }
+  .table-stack-md td[data-label] { padding-left: 132px; position: relative; }
+  .table-stack-md td[data-label]::before { content: attr(data-label); position: absolute; left: 0; top: 4px; width: 124px; color: var(--muted); font-family: var(--sans); font-weight: 400; font-size: 12px; line-height: 1.3; }
+  .table-stack-md td.actions { padding-top: 8px; }
+  .table-stack-md tr.table-stack-group { padding: 10px 0 4px; }
+}
+@media (max-width: 599px) {
+  .table-stack td.inputs-cell[data-label], .table-stack td.source-cell[data-label] { padding-left: 0; overflow-wrap: anywhere; }
+  .table-stack td.inputs-cell[data-label]::before, .table-stack td.source-cell[data-label]::before { position: static; display: block; width: auto; margin-bottom: 2px; }
+}
+
+/* Sign-in page (owner, 2026-10-19, item 5): what Keen is, sign-in and the access request side by side, stacked below 900px */
+.access-form { display: grid; gap: 8px; }
+.access-form textarea.input { resize: vertical; min-height: 72px; font: inherit; }
+/* honeypot: off-screen, out of the tab order and hidden from assistive technology */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Upload statements in any format (the review): a line waiting for its own check; small figure inputs */
+.row-attention > th, .row-attention > td { background: var(--surface-sunken); }
+.row-attention > th { box-shadow: inset 3px 0 0 var(--pill-medium-fg); }
+.input-small { width: 9em; max-width: 100%; }
+.btn-disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* the Score tab headline and the score limits (owner, 2026-10-27) */
+.drivers { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.drivers li { overflow-wrap: anywhere; }
+.drivers .driver-limit { font-weight: 600; }
+.limits { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.limits li { overflow-wrap: anywhere; }
+.limits .limit-applied { font-weight: 600; }
+
+.keen-about-lead { font-size: 17px; }   /* the public home page's lead line (moved from the removed About page's styles, 2026-11-10) */

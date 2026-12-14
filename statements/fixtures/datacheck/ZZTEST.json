@@ -1,0 +1,103 @@
+{
+ "note": "Test fixture: AAPL FY2025 statements renamed ZZTEST, total assets raised by 10,000M so the identity assets = liabilities + equity fails. Used by verify.test.js and to view the Score page notice.",
+ "statements": {
+  "profile": {
+   "symbol": "ZZTEST",
+   "companyName": "Data-check test fixture (not a real company)",
+   "cik": "0000000000",
+   "sic": "3571",
+   "sicDescription": "Electronic Computers",
+   "sector": "Technology",
+   "industry": "Consumer Electronics",
+   "classification": {
+    "source": "override",
+    "label": "reviewed override: the calibration bucket is kept (FMP sector / industry of 2026-10-09), reviewed 2026-10-12",
+    "sic": 3571
+   }
+  },
+  "income": {
+   "revenue": 416161000000,
+   "costOfRevenue": 220960000000,
+   "grossProfit": 195201000000,
+   "operatingIncome": 133050000000,
+   "netIncome": 112010000000,
+   "incomeTaxExpense": 20719000000,
+   "incomeBeforeTax": 132729000000
+  },
+  "balance": {
+   "cashAndCashEquivalents": 35934000000,
+   "shortTermInvestments": 18763000000,
+   "inventory": 5718000000,
+   "totalCurrentAssets": 147957000000,
+   "totalAssets": 369241000000,
+   "accountPayables": 69860000000,
+   "totalCurrentLiabilities": 165631000000,
+   "totalStockholdersEquity": 73733000000,
+   "totalEquity": 73733000000,
+   "retainedEarnings": -14264000000,
+   "netReceivables": 72957000000,
+   "shortTermDebt": 20867000000,
+   "longTermDebt": 79020000000,
+   "totalDebt": 99887000000,
+   "totalLiabilities": 285508000000,
+   "cashAndShortTermInvestments": 54697000000
+  },
+  "cashFlow": {
+   "operatingCashFlow": 111482000000,
+   "netDividendsPaid": -15421000000,
+   "depreciationAndAmortization": 11698000000,
+   "capitalExpenditure": -12715000000,
+   "freeCashFlow": 98767000000
+  },
+  "ratios": {},
+  "period": {
+   "end": "2025-09-27",
+   "fiscalYear": 2025,
+   "form": "10-K",
+   "accession": "0000320193-25-000079",
+   "filed": "2025-10-31"
+  },
+  "currency": "USD",
+  "source": "SEC",
+  "fetchedAt": "2026-10-12T00:00:00.000Z",
+  "sources": {
+   "statements": {
+    "period": "FY",
+    "date": "2025-09-27",
+    "fiscalYear": "2025"
+   },
+   "fetchedAt": "2026-10-12T00:00:00.000Z",
+   "fields": {},
+   "origin": {
+    "income.revenue": "SEC 10-K FY2025 (2025-09-27), tag RevenueFromContractWithCustomerExcludingAssessedTax",
+    "income.costOfRevenue": "SEC 10-K FY2025 (2025-09-27), tag CostOfGoodsAndServicesSold",
+    "income.grossProfit": "SEC 10-K FY2025 (2025-09-27), tag GrossProfit",
+    "income.operatingIncome": "SEC 10-K FY2025 (2025-09-27), tag OperatingIncomeLoss",
+    "income.netIncome": "SEC 10-K FY2025 (2025-09-27), tag NetIncomeLoss",
+    "income.incomeTaxExpense": "SEC 10-K FY2025 (2025-09-27), tag IncomeTaxExpenseBenefit",
+    "income.incomeBeforeTax": "SEC 10-K FY2025 (2025-09-27), tag IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "cashFlow.operatingCashFlow": "SEC 10-K FY2025 (2025-09-27), tag NetCashProvidedByUsedInOperatingActivities",
+    "cashFlow.netDividendsPaid": "SEC 10-K FY2025 (2025-09-27), tag PaymentsOfDividends",
+    "balance.cashAndCashEquivalents": "SEC 10-K FY2025 (2025-09-27), tag CashAndCashEquivalentsAtCarryingValue",
+    "balance.shortTermInvestments": "SEC 10-K FY2025 (2025-09-27), tag MarketableSecuritiesCurrent",
+    "balance.inventory": "SEC 10-K FY2025 (2025-09-27), tag InventoryNet",
+    "balance.totalCurrentAssets": "SEC 10-K FY2025 (2025-09-27), tag AssetsCurrent",
+    "balance.totalAssets": "TEST FIXTURE: total assets raised by 10,000M on purpose (statements/fixtures/datacheck)",
+    "balance.accountPayables": "SEC 10-K FY2025 (2025-09-27), tag AccountsPayableCurrent",
+    "balance.totalCurrentLiabilities": "SEC 10-K FY2025 (2025-09-27), tag LiabilitiesCurrent",
+    "balance.totalStockholdersEquity": "SEC 10-K FY2025 (2025-09-27), tag StockholdersEquity",
+    "balance.totalEquity": "SEC 10-K FY2025 (2025-09-27), tag StockholdersEquity",
+    "balance.retainedEarnings": "SEC 10-K FY2025 (2025-09-27), tag RetainedEarningsAccumulatedDeficit",
+    "cashFlow.depreciationAndAmortization": "SEC 10-K FY2025 (2025-09-27), tag DepreciationDepletionAndAmortization (largest D&A candidate)",
+    "balance.netReceivables": "SEC 10-K FY2025 (2025-09-27), sum of AccountsReceivableNetCurrent + NontradeReceivablesCurrent",
+    "cashFlow.capitalExpenditure": "SEC 10-K FY2025 (2025-09-27), tag PaymentsToAcquirePropertyPlantAndEquipment",
+    "balance.shortTermDebt": "SEC 10-K FY2025 (2025-09-27), sum of LongTermDebtCurrent + CommercialPaper + FinanceLeaseLiabilityCurrent (finance-lease principal added: separately tagged)",
+    "balance.longTermDebt": "SEC 10-K FY2025 (2025-09-27), sum of LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent (finance-lease liability added: separately tagged)",
+    "balance.totalDebt": "SEC 10-K FY2025 (2025-09-27), short-term + long-term debt",
+    "balance.totalLiabilities": "SEC 10-K FY2025 (2025-09-27), tag Liabilities",
+    "balance.cashAndShortTermInvestments": "SEC 10-K FY2025 (2025-09-27), cash + short-term investments",
+    "cashFlow.freeCashFlow": "SEC 10-K FY2025 (2025-09-27), operating cash flow + capex"
+   }
+  }
+ }
+}

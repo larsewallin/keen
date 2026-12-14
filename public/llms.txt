@@ -1,0 +1,16 @@
+# Keen
+
+> Keen scores companies 0-100 for short-term trade-credit risk (up to one year) from their annual financial statements. Every point of a score follows a published rule. Not a credit rating. For corporates' internal analysis use only. Not for banks or financial institutions. Not for decisions about individuals.
+
+Keen is invite-only. Access for agents and applications is by key, on request.
+
+## For agents (MCP)
+
+- Endpoint: https://keencredit.co/api/mcp (Model Context Protocol, Streamable HTTP, stateless JSON). Send the key as `Authorization: Bearer <key>`.
+- Tools: `score_company` (a US-listed company by ticker, from its latest SEC 10-K), `score_statements` (a company without a ticker, from its statements in the template's shape), `get_statement_template`, `explain_score` (every ratio, its benchmarks and points, every rule that limited the score), `what_if` (the score with adjustments; nothing is saved).
+- Resources: the Documentation, one section per resource (`keen://documentation`), the score labels with their measured event rates (`keen://score-labels`), the industries and sub-sectors (`keen://industries`).
+
+## For applications (HTTP)
+
+- `POST /api/v1/score`, `POST /api/v1/explain`, `POST /api/v1/what-if`, `GET /api/v1/template` at https://keencredit.co, described in https://keencredit.co/openapi.json.
+- `POST /api/v1/read`: a document read into proposed statements with your own Anthropic key (header `X-Keen-AI-Key`, used for that request only, never stored). An agent that reads documents itself can send the figures to `/score` directly.

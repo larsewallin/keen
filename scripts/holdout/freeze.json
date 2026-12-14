@@ -1,0 +1,6 @@
+{
+ "revision": 120,
+ "commit": "1330ed00123e9b899f42dac881c8d305a77585bd",
+ "date": "2026-10-27",
+ "note": "The beta's frozen revision (owner, 2026-10-27: re-freeze after revision 120, the reader fixes of the outside review's round 2): scoring revision 120, main at 1330ed0 (#338 merged with #336 and #337, then #339, which changes no score). The prospective hold-out scores every original 10-K filed after this date with this commit's engine and reader, from a clean checkout of it. Replaces the freeze of 2026-10-27 (revision 119, 01b5b40), under which nothing was enrolled (nor under revision 117's, 114's, 103's, 102's, 98's or 83's)."
+}
