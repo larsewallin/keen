@@ -165,6 +165,18 @@ export function createSupabaseDb({ url, serviceKey, anonKey = null }) {
       if (error) fail('signin_attempts_prune', error);
     },
     // public scoring (server/publicScore.js): the signed-out requests, counted per sender and in total, for the limits
+    // API v1 cases (server/keenCases.js; 20261214120000_api_cases.sql): the case's events in order, and one appended; a seq
+    // already taken (unique case_id, seq) is a conflict the caller retries
+    async caseEvents({ tenant, caseId }) {
+      const { data, error } = await sb.from('api_case_events').select('seq, kind, body').eq('tenant', tenant).eq('case_id', caseId).order('seq');
+      if (error) fail('api_case_events', error);
+      return data || [];
+    },
+    async addCaseEvent(row) {
+      const { error } = await sb.from('api_case_events').insert({ tenant: row.tenant, case_id: row.case_id, seq: row.seq, kind: row.kind, body: row.body });
+      if (error?.code === '23505') throw Object.assign(new Error('api_case_events: seq taken'), { code: 'conflict' });
+      if (error) fail('api_case_events', error);
+    },
     async countPublicRequests({ sourceHash = null, since, secRead = null }) {
       let q = sb.from('public_score_requests').select('id', { count: 'exact', head: true }).gte('at', since);
       if (sourceHash) q = q.eq('source_hash', sourceHash);

@@ -220,6 +220,295 @@
             }
           }
         }
+      },
+      "Actor": {
+        "type": "object",
+        "required": [
+          "party",
+          "actor"
+        ],
+        "properties": {
+          "party": {
+            "type": "string",
+            "enum": [
+              "supplier",
+              "buyer",
+              "carrier"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "person"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "LineDelta": {
+        "type": "object",
+        "required": [
+          "line",
+          "delta"
+        ],
+        "properties": {
+          "line": {
+            "type": "string",
+            "description": "A template line key (GET /api/v1/template)"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "current",
+              "prior"
+            ],
+            "default": "current"
+          },
+          "delta": {
+            "type": "number",
+            "description": "In the statements' units; not 0"
+          }
+        }
+      },
+      "Evidence": {
+        "type": "object",
+        "required": [
+          "doc",
+          "page",
+          "quote"
+        ],
+        "properties": {
+          "doc": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "reject",
+              "withdraw"
+            ]
+          },
+          "by": {
+            "$ref": "#/components/schemas/Actor"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Adjustment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "deltas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineDelta"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            }
+          },
+          "proposed_by": {
+            "$ref": "#/components/schemas/Actor"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "accepted",
+              "rejected",
+              "withdrawn"
+            ]
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ScoreResult": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number"
+          },
+          "band": {
+            "type": "string"
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Debt": {
+        "type": "object",
+        "description": "Each figure optional; value null = not disclosed. Recorded, not scored.",
+        "properties": {
+          "dueWithin12m": {
+            "type": "object",
+            "properties": {
+              "value": {},
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "dueWithin24m": {
+            "type": "object",
+            "properties": {
+              "value": {},
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "undrawnCommittedFacilities": {
+            "type": "object",
+            "properties": {
+              "value": {},
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expires": {
+                "type": "string"
+              }
+            }
+          },
+          "covenantBreach": {
+            "type": "object",
+            "properties": {
+              "value": {},
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Case": {
+        "type": "object",
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "company": {
+            "type": "object"
+          },
+          "opened_by": {
+            "$ref": "#/components/schemas/Actor"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "statements": {
+            "type": "object",
+            "description": "As filed; never changed"
+          },
+          "debt": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Debt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "original_score": {
+            "$ref": "#/components/schemas/ScoreResult"
+          },
+          "current_score": {
+            "$ref": "#/components/schemas/ScoreResult"
+          },
+          "applied": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "adjustments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Adjustment"
+            }
+          },
+          "notice": {
+            "type": "string"
+          }
+        }
       }
     }
   },
@@ -548,6 +837,538 @@
             "description": "AI provider unavailable"
           }
         }
+      }
+    },
+    "/api/v1/cases": {
+      "post": {
+        "summary": "Open a case on a company's filed statements (scored)",
+        "tags": [
+          "Cases"
+        ],
+        "responses": {
+          "201": {
+            "description": "The case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "404": {
+            "description": "Not found, or cases are off"
+          },
+          "409": {
+            "description": "Not allowed in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The statements cannot be scored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "statements",
+                  "opened_by"
+                ],
+                "properties": {
+                  "company": {
+                    "type": "object"
+                  },
+                  "statements": {
+                    "type": "object",
+                    "description": "The upload template's shape"
+                  },
+                  "opened_by": {
+                    "$ref": "#/components/schemas/Actor"
+                  },
+                  "debt": {
+                    "$ref": "#/components/schemas/Debt"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}": {
+      "get": {
+        "summary": "The case",
+        "tags": [
+          "Cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "The case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Case"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "404": {
+            "description": "Not found, or cases are off"
+          },
+          "409": {
+            "description": "Not allowed in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The statements cannot be scored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/cases/{id}/adjustments": {
+      "post": {
+        "summary": "Propose an adjustment (the score does not change)",
+        "tags": [
+          "Cases"
+        ],
+        "responses": {
+          "201": {
+            "description": "The adjustment, proposed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Adjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "404": {
+            "description": "Not found, or cases are off"
+          },
+          "409": {
+            "description": "Not allowed in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The statements cannot be scored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "deltas",
+                  "reason",
+                  "evidence",
+                  "proposed_by"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "deltas": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/LineDelta"
+                    }
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/components/schemas/Evidence"
+                    }
+                  },
+                  "proposed_by": {
+                    "$ref": "#/components/schemas/Actor"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/cases/{id}/adjustments/{adj}/decision": {
+      "post": {
+        "summary": "Accept, reject or withdraw an adjustment",
+        "tags": [
+          "Cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "The adjustment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Adjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "404": {
+            "description": "Not found, or cases are off"
+          },
+          "409": {
+            "description": "Not allowed in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The statements cannot be scored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "403": {
+            "description": "Only the proposing party may withdraw"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "decision",
+                  "by"
+                ],
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject",
+                      "withdraw"
+                    ]
+                  },
+                  "by": {
+                    "$ref": "#/components/schemas/Actor"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "adj",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/cases/{id}/preview": {
+      "post": {
+        "summary": "Score filed + the chosen adjustments; nothing saved",
+        "tags": [
+          "Cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "The score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoreResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "404": {
+            "description": "Not found, or cases are off"
+          },
+          "409": {
+            "description": "Not allowed in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The statements cannot be scored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "adjustment_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/cases/{id}/rescore": {
+      "post": {
+        "summary": "Score filed + accepted adjustments; saved as current",
+        "tags": [
+          "Cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "{ original, adjusted, applied }"
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong key"
+          },
+          "404": {
+            "description": "Not found, or cases are off"
+          },
+          "409": {
+            "description": "Not allowed in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The statements cannot be scored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
       }
     }
   }

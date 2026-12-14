@@ -42,9 +42,10 @@ import { publicSettings, publicGate, PUBLIC_MAX_WAIT_S, TURNSTILE_HEADER } from 
 import { cronAuthorized, nightlyDemoReset } from './demoReset.js';
 import { normalizeTicker } from '../statements/sec-fetch.js';
 import { isPrivateTicker } from '../statements/privateCompany.js';
-import { scoreResponse, templateResponse, createRateLimiter } from './keenApi.js';
+import { scoreResponse, templateResponse, createRateLimiter, apiKeys } from './keenApi.js';
 import { mcpResponse } from './mcp.js';
 import { explainResponse, whatIfResponse, readResponse } from './keenAgentApi.js';
+import { casesResponse, casesOn } from './keenCases.js';
 import { createSecClient } from '../statements/sec-fetch.js';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
@@ -285,6 +286,18 @@ async function agentRoute(fn, req, res, env, deps) {
 }
 export const handleKeenExplain = (req, res, env = process.env, deps = {}) => agentRoute(explainResponse, req, res, env, deps);
 export const handleKeenWhatIf = (req, res, env = process.env, deps = {}) => agentRoute(whatIfResponse, req, res, env, deps);
+// POST/GET /api/v1/cases... (server/keenCases.js): cases and adjustments, stored in Keen's database
+export async function handleKeenCases(req, res, env = process.env, deps = {}) {
+  let body = null;
+  try { body = req.method === 'POST' ? await readJson(req) : null; } catch { body = undefined; }
+  try {
+    const db = deps.db ?? (casesOn(env) && apiKeys(env).length ? services(env).db : null);
+    const out = await casesResponse({ method: req.method, authorization: req.headers?.authorization, url: req.url, body }, env, { db, ...(deps.now ? { now: deps.now } : {}), ...(deps.rateLimit ? { rateLimit: deps.rateLimit } : {}) });
+    send(res, out.status, out.body, out.headers);
+  } catch {
+    send(res, 500, { error: 'unavailable' });
+  }
+}
 // The caller's own AI key is taken out of the request here and handed to readResponse alone; it is never logged or kept.
 export async function handleKeenRead(req, res, env = process.env, deps = {}) {
   const aiKey = req.headers?.['x-keen-ai-key'];

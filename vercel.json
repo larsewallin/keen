@@ -24,8 +24,14 @@
     },
     "api/v1/read.js": {
       "maxDuration": 300
+    },
+    "api/v1/cases.js": {
+      "maxDuration": 60
     }
   },
+  "rewrites": [
+    { "source": "/api/v1/cases/:path*", "destination": "/api/v1/cases?p=:path*" }
+  ],
   "redirects": [
     {
       "source": "/(.*)",

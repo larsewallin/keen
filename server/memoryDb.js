@@ -6,6 +6,7 @@ export function createMemoryDb() {
   // evidence (Workstream 4 step 3): the bucket's objects by path, the signed upload tokens, the metadata rows (append-only)
   const objects = new Map(), uploadTokens = new Map(), evidence = [], removals = [];
   // the shared demo: terms acceptances per session, sign-in attempts, the sessions made on the server, users' emails
+  const caseEvents = [];
   const demoTerms = [], signinAttempts = [], publicRequests = [], sessions = [], signedOut = [], users = new Map();
   return {
     // test helpers
@@ -72,6 +73,13 @@ export function createMemoryDb() {
       for (let i = signinAttempts.length - 1; i >= 0; i--) if (signinAttempts[i].at < cut) signinAttempts.splice(i, 1);
     },
     async countPublicRequests({ sourceHash = null, since, secRead = null }) { return publicRequests.filter((a) => a.at >= since && (!sourceHash || a.source_hash === sourceHash) && (secRead == null || a.sec_read === secRead)).length; },
+    // API v1 cases (server/keenCases.js): an append-only event log per case, scoped to the API key's hash; seq unique per case
+    _caseEvents: caseEvents,
+    async caseEvents({ tenant, caseId }) { return caseEvents.filter((e) => e.tenant === tenant && e.case_id === caseId).sort((a, b) => a.seq - b.seq).map((e) => ({ seq: e.seq, kind: e.kind, body: structuredClone(e.body) })); },
+    async addCaseEvent(row) {
+      if (caseEvents.some((e) => e.case_id === row.case_id && e.seq === row.seq)) throw Object.assign(new Error('api_case_events: seq taken'), { code: 'conflict' });
+      caseEvents.push({ ...structuredClone(row), at: new Date().toISOString() });
+    },
     async addPublicRequest(row) { publicRequests.push({ ...row, at: row.at ?? new Date().toISOString() }); },
     async prunePublicRequests() {
       const cut = new Date(Date.now() - 2 * 864e5).toISOString();

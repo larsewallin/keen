@@ -74,11 +74,32 @@ Errors as for `/score` (401, 405, 400 `invalid_input`, 422 `insufficient_data` w
 - An agent that reads documents itself does not need `/read`: send the figures to `/score` as statements, and Keen makes no AI call at all.
 - Self-hosted Keen (open source): set `FILE_ANTHROPIC_API_KEY` in your own environment for the app's reader; `/read` works the same with a per-request key.
 
-### Fields for the credit-analyst agent (draft, owner to provide)
+## Cases and adjustments (owner's draft contract, 2026-12-13)
 
-The answers above are complete for scoring and explaining. Fields the agent needs beyond them will be added here when the owner provides them; a proposed starting list, for review:
-- Request: `requested_limit` and `currency` (accepted and ignored today), `terms_days`, the customer's own `payment_experience` (days beyond terms, defaults: the Adjustments tab's payment entry), `as_of` for a re-score on a past read.
-- Answer: `score_change` against the caller's last score for the company, `next_filing_expected`, the red flags with their measured frequencies (the app's high flags), and a short plain-language `summary` built from the reasons (deterministic, no AI).
+For the credit-analyst agent: a case holds a company's filed statements, the adjustments proposed to them with a reason and evidence, who accepted or rejected each, and two scores (`server/keenCases.js`, tests `server/keenCases.test.js`, live checks in `scripts/rls-live-test.mjs` section 3c). Same keys as `/score`; off unless `KEEN_API_CASES=on`; stored in `api_case_events` (migration `20261214120000_api_cases.sql`, append-only). No score rule changes: an adjusted score is the score of the adjusted statements on the upload path, as `POST /api/v1/score` gives it.
+
+Principles: the filed statements never change (adjustments are separate records); two scores, always (`original_score` as filed, `current_score` after the last rescore); every adjustment has a reason and evidence `{ doc, page, quote }` or is refused; every decision records who made it, `{ party: supplier | buyer | carrier, actor: agent | person, name? }`.
+
+| Endpoint | Body | Answer |
+|---|---|---|
+| `POST /api/v1/cases` | `{ company, statements, opened_by, debt? }` (statements: the template's shape, `GET /api/v1/template`) | 201 the case, scored; `Location` header |
+| `GET /api/v1/cases/{id}` | | the case: `case_id, company, opened_by, opened_at, statements, debt, original_score, current_score, applied, adjustments` |
+| `POST /api/v1/cases/{id}/adjustments` | `{ type, deltas: [{ line, period: current \| prior, delta }], reason, evidence: [{ doc, page, quote }], proposed_by }` | 201 the adjustment (`id` adj_1, adj_2, ...; status `proposed`); the score does not change |
+| `POST /api/v1/cases/{id}/adjustments/{adj}/decision` | `{ decision: accept \| reject \| withdraw, by, reason? }` | the adjustment. Only the proposing party withdraws (403); rejected or withdrawn is final (409); accepting twice: 409 |
+| `POST /api/v1/cases/{id}/preview` | `{ adjustment_ids }` (proposed or accepted) | ScoreResult on filed + those adjustments; nothing saved |
+| `POST /api/v1/cases/{id}/rescore` | | `{ original, adjusted, applied }` on filed + accepted; saved as `current_score` |
+
+ScoreResult: `{ score, band, model_version, as_of, reason_codes, warnings }`. Every score of a case is read on the date the case was opened, so time passing never moves it.
+
+**Deltas** are in the statements' units, positive or negative, on a template line (`type` is the agent's catalogue id or label, stored as given). Each delta also moves the totals that contain its line, so the adjusted statements still add up (`DELTA_TREE` in `server/keenCases.js`): cash moves cash and short-term investments, total current assets and total assets; short-term borrowings, the current portion of long-term debt and current finance leases move short-term debt, total debt, total current liabilities, total liabilities and total liabilities and equity; long-term debt moves total debt and total liabilities; retained earnings moves both equity totals; revenue and cost of revenue move gross profit, operating income, income before tax and net income; operating income, interest expense and income tax move the lines below them (give a delta on `income.incomeTaxExpense` for an adjustment's tax effect); operating cash flow and capital expenditure move free cash flow. A total Keen computes (gross profit, cash and short-term investments, short-term debt, total debt, free cash flow, total liabilities and equity) cannot be adjusted directly: the answer names the component lines. Refused (400): a balance-sheet adjustment that does not balance on its own (the answer gives `balance_gap` per period: add the offsetting delta), a line the filed statements leave out (status not provided), a prior-year delta on a line with no prior value, and an adjustment whose statements fail Keen's checks (a negative cash figure, say). A line the company has none of starts from 0 and is marked derived.
+
+**Debt and facilities** (`debt`, each figure optional, `value: null` = not disclosed): `dueWithin12m`, `dueWithin24m`, `undrawnCommittedFacilities { value, source, expires? }`, `covenantBreach { value: true | false | null, source }`. Recorded on the case and returned; not scored. Counting a facility in the score is the Adjustments tab's committed-lines entry: whether cases do the same is the owner's decision.
+
+**Storage and access**: one append-only record per event (opened, proposed, decided, rescored); a case is the replay of its records. A case is read only with the API key that opened it (stored as a hash of the key, never the key); another key gets 404. Limits: 50 deltas and 20 evidence items per adjustment, 200 adjustments and 1,000 records per case, statements up to 300 KB. Two requests writing at once: the later one re-reads the case and decides again.
+
+Errors: `{ error, message? }` with 400 `invalid_input`, 401, 403 `forbidden`, 404 `not_found`, 405, 409 `final` / `already_accepted` / `case_full` / `conflict`, 413, 422 `insufficient_data` (with `reason`), 429.
+
+Later (the contract's three-party step): `parties` with consent, `required_reviewers` on an adjustment, per-item visibility and webhooks (`adjustment.proposed`, `adjustment.decided`, `case.rescored`).
 
 ## Not in v1
 - Webhooks and a re-score feed: the caller re-scores on its own schedule (CreditPilot: monthly and after a new 10-K).

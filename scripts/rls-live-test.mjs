@@ -30,6 +30,7 @@ import { scoreUpload } from '../statements/upload-rules.js';
 import { demoKeyOf, sessionIdOf, signIn, DEMO_USER_NAME } from '../server/demo.js';
 import { sourceHashOf } from '../server/accessRequests.js';
 import { publicGate, visitorOf, PUBLIC_LIMITS } from '../server/publicScore.js';
+import { casesResponse, tenantOf } from '../server/keenCases.js';
 
 // the approval and undocumented-limit checks below test the rules themselves: both switched on in this process (off in the beta)
 configureGovernance({ undocumentedLimit: true, approval: true });
@@ -608,6 +609,37 @@ try {
   check(!!(await anonP.from('public_score_requests').insert({ source_hash: pubHash, sec_read: false })).error && await refused(anonP.from('public_score_requests').select('id')), 'public scoring: the anon key neither writes nor reads them');
   check(await refused(A.client.rpc('public_score_requests_prune')) && !(await admin.rpc('public_score_requests_prune')).error, 'public scoring: only the server runs the prune');
   await admin.from('public_score_requests').delete().eq('source_hash', pubHash);
+
+  // ---- 3c. API v1 cases (owner's draft contract, 2026-12-13; migration 20261214120000_api_cases.sql): a case's records
+  // are appended, never changed; a case is read only with the key that opened it; no user or anon key reads or writes them;
+  // the test's own cases are removed through api_case_events_test_cleanup (the company marked keen_test). No SEC request.
+  const caseKey = crypto.randomBytes(32).toString('hex'), otherKey = crypto.randomBytes(32).toString('hex');
+  const caseEnv = { KEEN_API_KEYS: `${caseKey},${otherKey}`, KEEN_API_CASES: 'on' };
+  const caseCall = (method, path, body, key = caseKey) => casesResponse({ method, authorization: `Bearer ${key}`, url: `/api/v1/cases${path}`, body }, caseEnv, { db, rateLimit: () => true });
+  const caseTemplate = templateFromWorkbook(readWorkbook(UPLOAD_XLSX)).template;
+  const caseWho = { party: 'supplier', actor: 'agent', name: 'live test' };
+  const caseOpened = await caseCall('POST', '', { company: { legal_name: 'Keen live test', keen_test: 'true' }, statements: caseTemplate, opened_by: caseWho });
+  check(caseOpened.status === 201 && Number.isFinite(caseOpened.body?.original_score?.score), `cases: a case is opened and scored (${caseOpened.status})`);
+  const caseId = caseOpened.body?.case_id;
+  const caseProposed = await caseCall('POST', `/${caseId}/adjustments`, { type: 'live_test', deltas: [{ line: 'income.operatingIncome', period: 'current', delta: 1 }], reason: 'live test',
+    evidence: [{ doc: 'live test', page: 1, quote: 'live test' }], proposed_by: caseWho });
+  const caseDecided = await caseCall('POST', `/${caseId}/adjustments/adj_1/decision`, { decision: 'accept', by: { party: 'buyer', actor: 'person' }, reason: 'live test' });
+  const caseRescored = await caseCall('POST', `/${caseId}/rescore`, {});
+  check(caseProposed.status === 201 && caseDecided.status === 200 && caseRescored.status === 200 && caseRescored.body?.applied?.[0] === 'adj_1', 'cases: an adjustment is proposed, accepted and rescored');
+  const caseRows = (await admin.from('api_case_events').select('seq, kind, tenant').eq('case_id', caseId).order('seq')).data ?? [];
+  check(caseRows.map((r) => r.kind).join() === 'opened,proposed,decided,rescored' && caseRows.every((r) => r.tenant === tenantOf(caseKey)), 'cases: four records in order, under the key\'s hash (never the key)');
+  check((await caseCall('GET', `/${caseId}`, null, otherKey)).status === 404, 'cases: another key cannot read the case (404)');
+  check(!!(await admin.from('api_case_events').insert({ tenant: tenantOf(caseKey), case_id: caseId, seq: 1, kind: 'decided', body: {} })).error, 'cases: a record cannot take a position already taken');
+  check(!!(await admin.from('api_case_events').update({ body: {} }).eq('case_id', caseId)).error, 'cases: records cannot be changed');
+  check(!!(await admin.from('api_case_events').delete().eq('case_id', caseId)).error, 'cases: records cannot be deleted');
+  const caseRead = await A.client.from('api_case_events').select('id');
+  check(!!caseRead.error || caseRead.data?.length === 0, `cases: no user reads the records (${caseRead.error ? `refused: ${caseRead.error.code ?? caseRead.error.message}` : `${caseRead.data?.length} rows`})`);
+  check(!!(await A.client.from('api_case_events').insert({ tenant: tenantOf(caseKey), case_id: caseId, seq: 9, kind: 'decided', body: {} })).error, 'cases: no user writes a record');
+  const anonCases = createClient(env.url, env.anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  check(await refused(anonCases.from('api_case_events').select('id')) && !!(await anonCases.from('api_case_events').insert({ tenant: tenantOf(caseKey), case_id: caseId, seq: 9, kind: 'decided', body: {} })).error, 'cases: the anon key neither reads nor writes them');
+  check(await refused(A.client.rpc('api_case_events_test_cleanup', { p_tenant: tenantOf(caseKey) })), 'cases: no user runs the test cleanup');
+  const caseGone = await admin.rpc('api_case_events_test_cleanup', { p_tenant: tenantOf(caseKey) });
+  check(!caseGone.error && caseGone.data === 4 && !((await admin.from('api_case_events').select('id').eq('case_id', caseId)).data ?? []).length, `cases: the test's case removed by the test cleanup (${caseGone.error?.message ?? caseGone.data})`);
 
   // ---- 4. the shared SEC limiter (no SEC request is made) ----
   // 12 tokens requested at once (concurrently): 4 free (burst), then one per 0.25 s, so the last waits about 2 s.

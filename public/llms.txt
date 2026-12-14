@@ -14,3 +14,4 @@ Keen is invite-only. Access for agents and applications is by key, on request.
 
 - `POST /api/v1/score`, `POST /api/v1/explain`, `POST /api/v1/what-if`, `GET /api/v1/template` at https://keencredit.co, described in https://keencredit.co/openapi.json.
 - `POST /api/v1/read`: a document read into proposed statements with your own Anthropic key (header `X-Keen-AI-Key`, used for that request only, never stored). An agent that reads documents itself can send the figures to `/score` directly.
+- Cases: `POST /api/v1/cases` opens a case on a company's statements; adjustments are proposed with a reason and evidence (`/cases/{id}/adjustments`), accepted, rejected or withdrawn with who decided (`.../decision`), previewed (`/preview`) and rescored (`/rescore`). The filed statements and the original score never change.

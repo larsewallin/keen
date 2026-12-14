@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
-import { handleAccessRequest, handleAdmin, handleContract, handlePublicScore, handleSignIn, handleStatements, handleDemoReset, handleKeenScore, handleKeenTemplate, handleMcp, handleKeenExplain, handleKeenWhatIf, handleKeenRead } from './server/http.js';
+import { handleAccessRequest, handleAdmin, handleContract, handlePublicScore, handleSignIn, handleStatements, handleDemoReset, handleKeenScore, handleKeenTemplate, handleMcp, handleKeenExplain, handleKeenWhatIf, handleKeenRead, handleKeenCases } from './server/http.js';
 import { fileEnv } from './server/env.js';
 
 // File's settings: FILE_SUPABASE_URL, FILE_SUPABASE_ANON_KEY, FILE_SUPABASE_SERVICE_ROLE_KEY (names no other project
@@ -40,6 +40,7 @@ function fileApiDev(env) {
       server.middlewares.use('/api/v1/explain', run(handleKeenExplain));
       server.middlewares.use('/api/v1/what-if', run(handleKeenWhatIf));
       server.middlewares.use('/api/v1/read', run(handleKeenRead));
+      server.middlewares.use('/api/v1/cases', run((req, res, e) => handleKeenCases(Object.assign(req, { url: `/api/v1/cases${req.url === '/' ? '' : req.url}` }), res, e)));
       server.middlewares.use('/api/cron/demo-reset', run(handleDemoReset));
       server.middlewares.use('/api/admin', run((req, res, e) => handleAdmin(req, res, e, { local: true })));
     }
